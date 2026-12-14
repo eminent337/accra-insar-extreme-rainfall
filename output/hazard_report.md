@@ -2,7 +2,7 @@
 ### Greater Accra Metropolitan Area (GAMA), Ghana — Hydro-Geomatic Hazard Assessment
 **Author & Principal Investigator:** Peter Aryee  
 **Package Version:** Accra Hydro-InSAR Engine v1.0.0  
-**Generated:** 2026-10-18 17:38:10 UTC  
+**Generated:** 2026-12-14 15:49:11 UTC  
 **Evaluation Region:** Latitude 5.48&deg;N – 5.72&deg;N | Longitude -0.38&deg;W – 0.02&deg;E  
 
 ---
@@ -15,7 +15,7 @@ Urban flood hazard models historically fail in Accra because they treat terrain 
 - **Identified Subsidence Bowls:** 3 distinct kinematic depression centers.
 - **Peak Subsidence Velocity:** -35.0 mm/year (Mean: -5.1 mm/year).
 - **Coupled Critical Hazard Zone:** 15.0% of surveyed urban core (350 targets).
-- **Extreme Rain Pressure:** 50-year return storm estimated at **185.2 mm/day**.
+- **Extreme Rain Pressure:** 50-year return storm estimated at **134.7 mm/day**.
 
 ---
 
@@ -30,22 +30,22 @@ $$F(y; \sigma, \xi) = 1 - \left(1 + \frac{\xi y}{\sigma}\right)^{-1/\xi}$$
 | Parameter / Test | Value | Standard Error / p-value | Significance / Interpretation |
 | :--- | :--- | :--- | :--- |
 | **POT Threshold ($u$)** | `9.20 mm` | — | Selected via MRL linearity & tail stability |
-| **Exceedance Count ($k$)** | `645` | — | Out of 12,784 daily records |
-| **GPD Scale ($\\sigma$)** | `4.503 mm` | `± 0.285 mm` | Tail dispersion |
-| **GPD Shape ($\\xi$)** | `0.4179` | `± 0.0523` | Heavy Frechet-type convective tail |
-| **Kolmogorov-Smirnov Test** | `D = 0.0310` | `p = 0.5527` | PASS (p > 0.05) |
-| **Anderson-Darling Test** | `A² = 0.9414` | `p = 0.0050` | Marginal |
-| **Log-Likelihood / AIC** | `ln L = -1885.06` | `AIC = 3774.12` | Converged via L-BFGS-B |
+| **Exceedance Count ($k$)** | `652` | — | Out of 12,784 daily records |
+| **GPD Scale ($\\sigma$)** | `4.561 mm` | `± 0.286 mm` | Tail dispersion |
+| **GPD Shape ($\\xi$)** | `0.3431` | `± 0.0509` | Heavy Frechet-type convective tail |
+| **Kolmogorov-Smirnov Test** | `D = 0.0264` | `p = 0.7455` | PASS (p > 0.05) |
+| **Anderson-Darling Test** | `A² = 0.5568` | `p = 0.2150` | PASS (p > 0.05) |
+| **Log-Likelihood / AIC** | `ln L = -1865.17` | `AIC = 3734.35` | Converged via L-BFGS-B |
 
 ### Design Storm Return Levels (Delta Method 95% Confidence Intervals)
 
 | Return Period ($T$) | Annual Exceedance Prob ($1/T$) | Design Storm Return Level ($x_T$) | Standard Error | 95% Confidence Interval |
 | :--- | :--- | :--- | :--- | :--- |
-| **5-Year Storm** | `0.200` (20.0%) | **69.77 mm** | `± 7.96 mm` | `[54.16, 85.38] mm` |
-| **10-Year Storm** | `0.100` (10.0%) | **93.74 mm** | `± 13.36 mm` | `[67.55, 119.93] mm` |
-| **25-Year Storm** | `0.040` (4.0%) | **138.21 mm** | `± 25.27 mm` | `[88.68, 187.73] mm` |
-| **50-Year Storm** | `0.020` (2.0%) | **185.17 mm** | `± 39.78 mm` | `[107.20, 263.14] mm` |
-| **100-Year Storm** | `0.010` (1.0%) | **247.91 mm** | `± 61.44 mm` | `[127.50, 368.33] mm` |
+| **5-Year Storm** | `0.200` (20.0%) | **58.90 mm** | `± 5.95 mm` | `[47.24, 70.56] mm` |
+| **10-Year Storm** | `0.100` (10.0%) | **75.81 mm** | `± 9.59 mm` | `[57.01, 94.61] mm` |
+| **25-Year Storm** | `0.040` (4.0%) | **105.34 mm** | `± 17.17 mm` | `[71.68, 138.99] mm` |
+| **50-Year Storm** | `0.020` (2.0%) | **134.72 mm** | `± 25.91 mm` | `[83.94, 185.49] mm` |
+| **100-Year Storm** | `0.010` (1.0%) | **171.99 mm** | `± 38.29 mm` | `[96.93, 247.05] mm` |
 
 ---
 
@@ -67,23 +67,23 @@ Using radar Line-of-Sight decomposition ($v_{\text{vert}} = v_{\text{LOS}} / \co
 
 A **Dynamic Hydraulic Inundation Index (DHII)** was formulated and modeled using **Hist Gradient Boosting** with class-imbalanced evaluation:
 
-- **Matthews Correlation Coefficient (MCC):** `0.8341` (High discriminative power on rare extremes)
-- **Area Under Precision-Recall Curve (AUC-PR):** `0.9596`
-- **Area Under ROC Curve (ROC-AUC):** `0.9851`
-- **Overall Accuracy:** `90.75%`
-- **Macro-Averaged F1-Score:** `0.8831`
+- **Matthews Correlation Coefficient (MCC):** `0.8376` (High discriminative power on rare extremes)
+- **Area Under Precision-Recall Curve (AUC-PR):** `0.9604`
+- **Area Under ROC Curve (ROC-AUC):** `0.9854`
+- **Overall Accuracy:** `90.92%`
+- **Macro-Averaged F1-Score:** `0.8865`
 
 ### Relative Feature Importances
 
 | Predictive Feature | Importance Weight | Physical Mechanism |
 | :--- | :--- | :--- |
-| `dhii_index` | **76.09%** | Multi-hazard coupling driver |
-| `elevation_m` | **21.44%** | Multi-hazard coupling driver |
-| `v_vert_mm_yr` | **2.47%** | Multi-hazard coupling driver |
+| `dhii_index` | **74.49%** | Multi-hazard coupling driver |
+| `elevation_m` | **21.66%** | Multi-hazard coupling driver |
+| `v_vert_mm_yr` | **1.92%** | Multi-hazard coupling driver |
+| `slope_deg` | **1.54%** | Multi-hazard coupling driver |
+| `dist_to_drainage_km` | **0.38%** | Multi-hazard coupling driver |
 | `rainfall_50yr_mm` | **0.00%** | Multi-hazard coupling driver |
-| `slope_deg` | **0.00%** | Multi-hazard coupling driver |
 | `twi` | **0.00%** | Multi-hazard coupling driver |
-| `dist_to_drainage_km` | **0.00%** | Multi-hazard coupling driver |
 
 ---
 
@@ -91,16 +91,16 @@ A **Dynamic Hydraulic Inundation Index (DHII)** was formulated and modeled using
 
 | Asset ID | Infrastructure Facility | Category | Lat, Lon | Subsidence Rate | Coupled Hazard | DHII Score | Mitigation Priority |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `INF_01` | **Kwame Nkrumah Circle Interchange** | Transport Interchange | `5.5592, -0.2085` | `-32.1 mm/yr` | **Critical Hazard** | `87.8` | **Priority 1 (Urgent)** |
-| `INF_02` | **Korle Bu Teaching Hospital** | Major Hospital | `5.5385, -0.2285` | `-13.9 mm/yr` | **Critical Hazard** | `69.9` | **Priority 1 (Urgent)** |
-| `INF_03` | **Greater Accra Regional Hospital (Ridge)** | Major Hospital | `5.5645, -0.1965` | `-27.3 mm/yr` | **Critical Hazard** | `81.4` | **Priority 1 (Urgent)** |
-| `INF_04` | **Kotoka International Airport (KIA)** | Aviation Hub | `5.6052, -0.1702` | `-0.6 mm/yr` | **Low Hazard** | `48.7` | **Priority 4 (Low / Routine)** |
-| `INF_05` | **Kaneshie Central Market & Terminal** | Commercial Hub | `5.5640, -0.2340` | `-9.2 mm/yr` | **Moderate Hazard** | `61.8` | **Priority 3 (Medium)** |
-| `INF_06` | **Weija Dam Downstream Barrier & Bridge** | Hydraulic Infrastructure | `5.5680, -0.3340` | `-22.9 mm/yr` | **Critical Hazard** | `79.5` | **Priority 1 (Urgent)** |
-| `INF_07` | **Odaw River Concrete Channel Section** | Drainage Culvert | `5.5650, -0.2100` | `-29.3 mm/yr` | **Critical Hazard** | `85.4` | **Priority 2 (High)** |
-| `INF_08` | **Agbogbloshie Food Market & Siphon** | Commercial / Drainage | `5.5480, -0.2180` | `-20.3 mm/yr` | **Critical Hazard** | `77.5` | **Priority 3 (Medium)** |
-| `INF_09` | **Glefe Coastal Embankment Road** | Coastal Roadway | `5.5170, -0.2790` | `-30.8 mm/yr` | **Critical Hazard** | `76.4` | **Priority 3 (Medium)** |
-| `INF_10` | **Pokuase 4-Tier Interchange** | Expressway Interchange | `5.6980, -0.2870` | `0.2 mm/yr` | **Low Hazard** | `42.0` | **Priority 4 (Low / Routine)** |
+| `INF_01` | **Kwame Nkrumah Circle Interchange** | Transport Interchange | `5.5592, -0.2085` | `-32.1 mm/yr` | **Critical Hazard** | `80.8` | **Priority 1 (Urgent)** |
+| `INF_02` | **Korle Bu Teaching Hospital** | Major Hospital | `5.5385, -0.2285` | `-13.9 mm/yr` | **Critical Hazard** | `62.9` | **Priority 1 (Urgent)** |
+| `INF_03` | **Greater Accra Regional Hospital (Ridge)** | Major Hospital | `5.5645, -0.1965` | `-27.3 mm/yr` | **Critical Hazard** | `74.4` | **Priority 1 (Urgent)** |
+| `INF_04` | **Kotoka International Airport (KIA)** | Aviation Hub | `5.6052, -0.1702` | `-0.6 mm/yr` | **Low Hazard** | `41.7` | **Priority 4 (Low / Routine)** |
+| `INF_05` | **Kaneshie Central Market & Terminal** | Commercial Hub | `5.5640, -0.2340` | `-9.2 mm/yr` | **Moderate Hazard** | `54.8` | **Priority 3 (Medium)** |
+| `INF_06` | **Weija Dam Downstream Barrier & Bridge** | Hydraulic Infrastructure | `5.5680, -0.3340` | `-22.9 mm/yr` | **Critical Hazard** | `72.5` | **Priority 1 (Urgent)** |
+| `INF_07` | **Odaw River Concrete Channel Section** | Drainage Culvert | `5.5650, -0.2100` | `-29.3 mm/yr` | **Critical Hazard** | `78.4` | **Priority 2 (High)** |
+| `INF_08` | **Agbogbloshie Food Market & Siphon** | Commercial / Drainage | `5.5480, -0.2180` | `-20.3 mm/yr` | **Critical Hazard** | `70.5` | **Priority 3 (Medium)** |
+| `INF_09` | **Glefe Coastal Embankment Road** | Coastal Roadway | `5.5170, -0.2790` | `-30.8 mm/yr` | **Critical Hazard** | `69.4` | **Priority 3 (Medium)** |
+| `INF_10` | **Pokuase 4-Tier Interchange** | Expressway Interchange | `5.6980, -0.2870` | `0.2 mm/yr` | **Low Hazard** | `35.0` | **Priority 4 (Low / Routine)** |
 
 ---
 

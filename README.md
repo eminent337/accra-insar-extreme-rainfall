@@ -11,7 +11,11 @@
 > **Author & Principal Investigator:** Peter Aryee ([LinkedIn](https://linkedin.com/in/paryee-geospatial))  
 > **Affiliation & Research Focus:** Fusing Satellite Interferometry, Statistical Extreme Value Theory, and Machine Learning for Urban Hydrogeological Resilience.
 
-> **Data & Reproducibility Notice:** All EVT, InSAR decomposition, and coupled hazard modules (`src/accra_engine/`) are verified by `pytest`. The bundled `data/` files and default `run_engine.py` execution use **reproducible synthetic/simulated Greater Accra benchmark datasets** (parameterized from published June 3, 2015 storm and Sentinel-1 C-band characteristics) so the pipeline runs standalone without external API keys or restricted datasets.
+> **Data & Reproducibility Notice:** All EVT, InSAR decomposition, and coupled hazard modules (`src/accra_engine/`) are verified by `pytest` (26/26 passing). Real open-access datasets fetched via `scripts/fetch_real_open_data.py` are bundled in `data/`:
+> - **Real Historical Rainfall (`data/accra_rainfall_era5_1990_2024.csv`):** 12,784 daily observations (1990–2024) for Accra (`5.6037°N, 0.1870°W`) from the **Open-Meteo ERA5 Archive API**.
+> - **Real 30m Elevation (`data/accra_dem_copernicus_glo30.tif`):** Copernicus GLO-30 DEM (`720×1080` window, `0.0 m–194.1 m`) over Greater Accra (`[-0.35, 5.50, -0.05, 5.70]`) from AWS Open Data (`copernicus-dem-30m`).
+> - **Real Sentinel-1 Catalog (`data/accra_sentinel1_stac_catalog.csv`):** 25 verified Sentinel-1 RTC scene IDs and orbit metadata over Greater Accra from the **Microsoft Planetary Computer STAC API**.
+> - **InSAR Point Velocity Benchmark (`data/accra_insar_sentinel-1_c-band_descending_2500pts.csv`):** Parameterized Sentinel-1 C-band descending LOS velocity benchmark used where full unwrapped SLC interferograms are not bundled.
 
 ---
 
