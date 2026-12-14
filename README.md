@@ -8,8 +8,10 @@
 [![Hydro-EVT](https://img.shields.io/badge/EVT-POT--GPD%20Extreme%20Value-teal.svg)](https://en.wikipedia.org/wiki/Extreme_value_theory)
 
 > **Coupled Multi-Temporal Satellite InSAR Ground Subsidence & Extreme Value Theory (EVT) Rainfall Hazard Intelligence Engine for Greater Accra, Ghana.**  
-> **Author & Principal Investigator:** Peter Aryee  
+> **Author & Principal Investigator:** Peter Aryee ([LinkedIn](https://linkedin.com/in/paryee-geospatial))  
 > **Affiliation & Research Focus:** Fusing Satellite Interferometry, Statistical Extreme Value Theory, and Machine Learning for Urban Hydrogeological Resilience.
+
+> **Data & Reproducibility Notice:** All EVT, InSAR decomposition, and coupled hazard modules (`src/accra_engine/`) are verified by `pytest`. The bundled `data/` files and default `run_engine.py` execution use **reproducible synthetic/simulated Greater Accra benchmark datasets** (parameterized from published June 3, 2015 storm and Sentinel-1 C-band characteristics) so the pipeline runs standalone without external API keys or restricted datasets.
 
 ---
 
